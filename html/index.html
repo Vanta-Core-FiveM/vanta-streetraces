@@ -1,25 +1,21 @@
-<html>
-    <header>
-        <link href="https://fonts.googleapis.com/css?family=Poppins" rel="stylesheet" />
-        <link rel="stylesheet" href="index.css" />
-        <script src="nui://game/ui/jquery.js" type="text/javascript"></script>
-    </header>
-    <body>
-        <div id="UI" class="wrapper">
-            <div class="container">
-                <div id="light_1" class="light"></div>
-                <div id="light_2" class="light"></div>
-                <div id="light_3" class="light"></div>
-                <div id="light_4" class="light"></div>
-                <div id="light_5" class="light"></div>
-            </div>
-            <div class="container_info">
-                <div id="INFO_RACERS" class="info">LOADING</div>
-                <div id="INFO_PRIZEPOOL" class="info">LOADING</div>
-            </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>vanta-streetraces</title>
+<link rel="stylesheet" href="vanta.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="v-root">
+    <div class="race is-hidden" id="race">
+        <div class="lights" id="lights">
+            <i></i><i></i><i></i><i></i><i></i>
         </div>
-    </body>
-    <footer>
-        <script src="index.js"></script>
-    </footer>
+        <div class="v-panel race__info">
+            <div><small class="v-eyebrow">Racers</small><strong id="racers">0</strong></div>
+            <div><small class="v-eyebrow">Prize pool</small><strong id="pot">$0</strong></div>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
 </html>

@@ -1,81 +1,14 @@
-:root {
-    --red: 255, 0, 0;
-    --green: 4, 222, 0;
-}
+/* vanta-streetraces: start lights and the race info. Components and colours come from vanta.css. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; font-family: var(--v-font); color: var(--v-text); }
+.is-hidden { display: none !important; }
 
-body {
-    background: transparent !important;
-}
+.race { position: fixed; top: 4vh; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; animation: pop 0.25s var(--v-ease) both; }
+.lights { display: flex; gap: 10px; padding: 10px 14px; border-radius: 16px; background: rgba(10, 11, 15, 0.9); box-shadow: 0 0 0 1px var(--v-border), var(--v-shadow); }
+.lights i { width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); transition: background 0.15s, box-shadow 0.15s; }
+.lights i.is-red { background: var(--v-danger); box-shadow: 0 0 18px var(--v-danger); }
+.lights i.is-green { background: var(--v-success); box-shadow: 0 0 18px var(--v-success); }
+.race__info { display: flex; gap: 22px; padding: 10px 16px; background: rgba(10, 11, 15, 0.9); }
+.race__info div { display: grid; gap: 2px; text-align: center; }
+.race__info strong { font-size: 18px; font-variant-numeric: tabular-nums; }
 
-.wrapper {
-    position: absolute;
-    top: 10vh;
-    left: 50%;
-    transform: translateX(-50%);
-
-    display: grid;
-}
-
-.container {
-    width: 32rem;
-    height: 10vh;
-
-    background-color: rgba(0, 0, 0, 0.3);
-    border-radius: 1rem;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    align-content: center;
-}
-
-.container_info {
-    position: relative;
-    width: 32rem;
-    height: 3rem;
-
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-content: center;
-}
-
-.info {
-    margin: 1rem;
-    background-color: rgba(0, 0, 0, 0.3);
-    border-radius: 0.5rem;
-    height: 2rem;
-    width: 12rem;
-    color: white;
-    text-align: center;
-    align-items: center;
-    text-transform: uppercase;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: "Poppins", "sans-serif";
-}
-
-.light {
-    position: relative;
-    top: 50%;
-    transform: translateY(-50%);
-
-    height: 5rem;
-    width: 5rem;
-    border-radius: 500px;
-    background-color: rgba(0, 0, 0, 0.6);
-}
-
-.red {
-    background-color: rgba(var(--red), 0.8);
-    -webkit-box-shadow: 0px 0px 20px 0px rgba(var(--red), 0.9);
-    -moz-box-shadow: 0px 0px 20px 0px rgba(var(--red), 0.9);
-    box-shadow: 0px 0px 20px 0px rgba(var(--red), 0.9);
-}
-
-.green {
-    background-color: rgba(var(--green), 0.8);
-    -webkit-box-shadow: 0px 0px 20px 0px rgba(var(--green), 0.9);
-    -moz-box-shadow: 0px 0px 20px 0px rgba(var(--green), 0.9);
-    box-shadow: 0px 0px 20px 0px rgba(var(--green), 0.9);
-}
+@keyframes pop { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
